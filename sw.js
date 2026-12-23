@@ -1,4 +1,4 @@
-const CACHE = 'gtl-shell-2026-12-21.8', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icon-512.png'];
+const CACHE = 'gtl-shell-2026-12-23.1', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('gtl-shell-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
